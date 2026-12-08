@@ -1,4 +1,5 @@
-export const API_BASE = '/api';
+const rawBase = import.meta.env.VITE_API_URL?.replace(/\/$/, '');
+export const API_BASE = rawBase ? `${rawBase}/api` : '/api';
 
 export function getToken(): string | null {
   return localStorage.getItem('internow_token');

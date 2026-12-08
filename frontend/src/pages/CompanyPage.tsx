@@ -12,7 +12,7 @@ import {
   Sparkles,
   X,
 } from 'lucide-react';
-import { apiFetch } from '../lib/api';
+import { API_BASE, apiFetch } from '../lib/api';
 
 interface ContentItem {
   id: number;
@@ -176,7 +176,7 @@ export default function CompanyPage() {
               <div className="mt-5 flex items-center justify-between border-t border-slate-200/70 pt-4">
                 <span className="text-xs text-slate-500">{r.extraMeta}</span>
                 <a
-                  href={`/api/company/research/${r.id}/pdf`}
+                  href={`${API_BASE}/company/research/${r.id}/pdf`}
                   download
                   className="inline-flex items-center gap-1.5 rounded-xl bg-slate-900 px-4 py-2 text-xs font-semibold text-white hover:bg-slate-800"
                 >
